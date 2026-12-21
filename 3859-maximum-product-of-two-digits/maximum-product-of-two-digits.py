@@ -11,11 +11,15 @@ class Solution:
         #         max2=res
         #     n=n//10
         # return max1*max2
+        # res=list(map(int,str(n)))
+        # max_prod=0
+        # for i in range(len(res)):
+        #     for j in range(i+1,len(res)):
+        #         product=res[i]*res[j]
+        #         if product>max_prod:
+        #             max_prod=product
+        # return max_prod
+
         res=list(map(int,str(n)))
-        max_prod=0
-        for i in range(len(res)):
-            for j in range(i+1,len(res)):
-                product=res[i]*res[j]
-                if product>max_prod:
-                    max_prod=product
-        return max_prod
+        res.sort(reverse=True)
+        return res[0]*res[1]
